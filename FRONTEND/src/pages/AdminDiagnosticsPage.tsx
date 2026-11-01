@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  Stethoscope,
   Database,
   Search,
-  Copy,
   ChevronDown,
   ChevronRight,
   Info,
@@ -22,7 +20,6 @@ import {
   CopyButton,
   Skeleton,
   ErrorState,
-  Badge,
 } from '@/components/ui';
 import { currentMonthISO, todayISO, dateMinusDays } from '@/lib/format';
 
@@ -242,7 +239,7 @@ export function AdminDiagnosticsPage() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <MetaItem label="Endpoint" value={data.endpoint} />
               <MetaItem label="Collection" value={data.collection} icon={<Database size={12} />} />
-              <MetaItem label="Index" value={(data.explain as any)?.queryPlanner?.indexUsed ?? '—'} />
+              <MetaItem label="Index" value={data.explain?.queryPlanner?.indexUsed ?? '—'} />
             </div>
 
             {/* Query params echo */}

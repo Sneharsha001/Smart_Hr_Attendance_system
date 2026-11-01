@@ -8,11 +8,10 @@ import {
   AlertCircle,
   Check,
   History,
-  Calendar,
   ArrowRight,
 } from 'lucide-react';
 import { api } from '@/lib/api';
-import { useAllEmployees, useDepartments } from '@/lib/hooks';
+import { useAllEmployees } from '@/lib/hooks';
 import { useToasts } from '@/lib/toasts';
 import { usePrefs } from '@/lib/prefs';
 import {
@@ -38,7 +37,6 @@ import {
   Field,
   TextInput,
   Select,
-  SearchInput,
   StatusBadge,
   Pagination,
   EmptyState,
@@ -59,7 +57,6 @@ export function AttendancePage() {
   const fmt24 = timeFormat === '24h';
   const { push } = useToasts();
   const { employees } = useAllEmployees();
-  const { departments } = useDepartments();
 
   const [empCode, setEmpCode] = useState('');
   const [dateFrom, setDateFrom] = useState(dateMinusDays(13));
@@ -309,8 +306,6 @@ function PunchModal({
   onClose: () => void;
   onDone: (toast: { kind: 'success' | 'error'; title: string; message?: string }) => void;
 }) {
-  const { timeFormat } = usePrefs();
-  const fmt24 = timeFormat === '24h';
   const [code, setCode] = useState('');
   const [status, setStatus] = useState<PunchStatus>('PRESENT');
   const [timestamp, setTimestamp] = useState('');
@@ -340,8 +335,9 @@ function PunchModal({
           message: `${r.emp_code} · ${fmtHours(r.work_hours)} worked${r.overtime_minutes > 0 ? ` · ${fmtMinutes(r.overtime_minutes)} OT` : ''}`,
         });
       }
-    } catch (err: any) {
-      setServerError(err?.error || 'Punch failed');
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : (err as { error?: string })?.error || 'Punch failed';
+      setServerError(message);
     } finally {
       setSubmitting(false);
     }
@@ -450,8 +446,9 @@ function RegularizeDrawer({
     try {
       await api.regularize(record.emp_code, record.date, payload);
       onDone({ kind: 'success', title: 'Attendance regularized', message: `${record.emp_code} · ${record.date}` });
-    } catch (err: any) {
-      setServerError(err?.error || 'Regularization failed');
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : (err as { error?: string })?.error || 'Regularization failed';
+      setServerError(message);
     } finally {
       setSubmitting(false);
     }

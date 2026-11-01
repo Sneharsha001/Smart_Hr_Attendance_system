@@ -55,10 +55,6 @@ function isoFor(year: number, month: number, day: number): string {
   return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 }
 
-function isoMonth(year: number, month: number): string {
-  return `${year}-${String(month).padStart(2, '0')}`;
-}
-
 const SEED = 137;
 
 function buildEmployees(): Employee[] {
@@ -127,7 +123,7 @@ function buildAttendance(): AttendanceRecord[] {
         const baseH = sh;
         const inH = baseH + Math.floor(lateness / 60);
         const inM = (sh < 10 ? 0 : 0) + (lateness % 60);
-        punchIn = epochFor(d.getFullYear(), d.getMonth() + 1, d.getDate(), baseH + Math.floor(lateness / 60), inM);
+        punchIn = epochFor(d.getFullYear(), d.getMonth() + 1, d.getDate(), inH, inM);
         if (lateness > 0 && status === 'PRESENT') lateMin = lateness;
         const shiftLen = 9 * 60;
         const ot = Math.floor(rand() * 80) - 20;
@@ -156,10 +152,6 @@ function buildAttendance(): AttendanceRecord[] {
 }
 
 export const MOCK_ATTENDANCE = buildAttendance();
-
-function mockEmployeeName(code: string): string {
-  return MOCK_EMPLOYEES.find((e) => e.emp_code === code)?.name ?? 'Unknown';
-}
 
 function delay<T>(value: T, ms = 280): Promise<T> {
   return new Promise((res) => setTimeout(() => res(value), ms));

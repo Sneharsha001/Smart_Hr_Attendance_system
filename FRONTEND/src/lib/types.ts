@@ -161,7 +161,15 @@ export interface ExplainResponse {
   endpoint: string;
   collection: string;
   query: Record<string, unknown>;
-  explain: Record<string, unknown>;
+  explain: {
+    queryPlanner?: {
+      indexUsed?: string;
+      winningPlan?: Record<string, unknown>;
+      rejectedPlans?: unknown[];
+    };
+    executionStats?: Record<string, unknown>;
+    [key: string]: unknown;
+  };
 }
 
 export type ExplainEndpoint =

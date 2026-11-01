@@ -6,12 +6,7 @@ import {
   Timer,
   TrendingUp,
   Trophy,
-  CalendarDays,
-  Hash,
-  ChevronRight,
-  Info,
   Crown,
-  Clock,
 } from 'lucide-react';
 import { api } from '@/lib/api';
 import { useAllEmployees, useDepartments } from '@/lib/hooks';
@@ -37,11 +32,9 @@ import {
   Field,
   TextInput,
   Select,
-  Segmented,
   Skeleton,
   ErrorState,
   EmptyState,
-  StatusBadge,
   Badge,
 } from '@/components/ui';
 import { LineChart, BarChart, HorizontalBars } from '@/components/charts';

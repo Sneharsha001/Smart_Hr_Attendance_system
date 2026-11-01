@@ -47,7 +47,7 @@ export function LineChart({
   formatX?: (i: number, labels: string[]) => string;
 }) {
   const gid = useId().replace(/:/g, '');
-  const { padL, padR, padT, padB, iw, ih } = useDims(width, height);
+  const { padL, padT, iw, ih } = useDims(width, height);
   const [hover, setHover] = useState<number | null>(null);
 
   const allVals = series.flatMap((s) => s.points.filter((p): p is number => p !== null));
@@ -244,7 +244,7 @@ export function BarChart({
   formatLabel?: (label: string) => string;
 }) {
   const gid = useId().replace(/:/g, '');
-  const { padL, padR, padT, padB, iw, ih } = useDims(width, height);
+  const { padL, padT, iw, ih } = useDims(width, height);
   const [hover, setHover] = useState<number | null>(null);
   const maxV = Math.max(1, ...data.map((d) => d.value));
   const ticks = [0, 0.25, 0.5, 0.75, 1].map((t) => maxV * t);

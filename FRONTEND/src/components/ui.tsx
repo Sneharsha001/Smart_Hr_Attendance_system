@@ -220,7 +220,6 @@ export function Drawer({
   onClose,
   title,
   children,
-  side = 'right',
   width = 460,
   footer,
 }: {
@@ -228,7 +227,6 @@ export function Drawer({
   onClose: () => void;
   title: string;
   children: ReactNode;
-  side?: 'right' | 'left';
   width?: number;
   footer?: ReactNode;
 }) {

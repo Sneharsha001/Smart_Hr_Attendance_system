@@ -12,7 +12,6 @@ import {
   X,
   Sun,
   Moon,
-  Search,
   Bell,
   Activity,
   ChevronRight,

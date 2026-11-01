@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, useCallback } from 'react';
-import { UserPlus, Users, Search, Mail, Building2, Calendar, Briefcase, AlertCircle, Check } from 'lucide-react';
+import { UserPlus, Users, Briefcase, AlertCircle, Check } from 'lucide-react';
 import { api } from '@/lib/api';
 import { useDepartments } from '@/lib/hooks';
 import { useToasts } from '@/lib/toasts';
@@ -12,7 +12,6 @@ import {
   TextInput,
   Select,
   SearchInput,
-  StatusBadge,
   Pagination,
   EmptyState,
   ErrorState,
@@ -120,8 +119,9 @@ export function EmployeesPage() {
       setForm(EMPTY_FORM);
       setTouched({});
       load();
-    } catch (err: any) {
-      setServerError(err?.error || 'Could not create employee');
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : (err as { error?: string })?.error || 'Could not create employee';
+      setServerError(message);
     } finally {
       setSubmitting(false);
     }

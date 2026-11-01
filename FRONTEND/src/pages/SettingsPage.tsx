@@ -3,7 +3,6 @@ import {
   Sun,
   Moon,
   Monitor,
-  Clock,
   Heart,
   Activity,
   Wifi,

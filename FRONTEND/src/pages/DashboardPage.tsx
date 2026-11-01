@@ -13,11 +13,11 @@ import {
 import { api } from '@/lib/api';
 import { useAllEmployees } from '@/lib/hooks';
 import { useRouter } from '@/lib/router';
-import { fmtDate, fmtHours, fmtMinutes, fmtPct, todayISO, dateMinusDays, currentMonthISO } from '@/lib/format';
+import { fmtDate, fmtHours, fmtMinutes, todayISO, dateMinusDays, currentMonthISO } from '@/lib/format';
 import type { AttendanceRecord, DepartmentSummaryRow, LateLeaderRow } from '@/lib/types';
 import { Card, StatusBadge, Skeleton, EmptyState, Button } from '@/components/ui';
 import { KpiCard } from '@/components/KpiCard';
-import { LineChart, BarChart, DonutChart, HorizontalBars, Sparkline } from '@/components/charts';
+import { LineChart, DonutChart, HorizontalBars } from '@/components/charts';
 
 export function DashboardPage() {
   const { navigate } = useRouter();
