@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Root .gitignore for HR Smart Attendance System
 
 # Backend
@@ -52,6 +53,8 @@ Thumbs.db
 *~
 
 # Logs
+=======
+>>>>>>> origin/main
 logs
 *.log
 npm-debug.log*
@@ -60,6 +63,7 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+<<<<<<< HEAD
 # Testing
 coverage/
 .nyc_output/
@@ -68,3 +72,20 @@ coverage/
 *.pem
 .vercel
 .netlify
+=======
+node_modules
+dist
+dist-ssr
+*.local
+
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.env
+>>>>>>> origin/main
