@@ -292,7 +292,13 @@ function transformHealth(backend: BackendHealthResponse): HealthResponse {
 // API client
 // ============================================================
 
-const API_BASE = (import.meta.env.VITE_API_BASE as string) || '';
+const rawBase = ((import.meta.env.VITE_API_BASE as string) || '').trim();
+const normalizedBase = rawBase
+  ? rawBase.startsWith('http://') || rawBase.startsWith('https://')
+    ? rawBase
+    : `https://${rawBase}`
+  : '';
+const API_BASE = normalizedBase.replace(/\/+$/, '');
 
 function buildUrl(path: string, params: Record<string, unknown> = {}): string {
   const sp = new URLSearchParams();

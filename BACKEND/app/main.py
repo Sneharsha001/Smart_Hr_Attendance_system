@@ -28,8 +28,8 @@ from pathlib import Path as PathLib
 env_path = PathLib(__file__).parent.parent / ".env"
 load_dotenv(dotenv_path=env_path, override=False)
 
-MONGO_URI = os.getenv("MONGO_URI")
-MONGO_DB = os.getenv("MONGO_DB", "attendance_db")
+MONGO_URI = os.getenv("MONGO_URI", "").strip().strip('"').strip("'")
+MONGO_DB = os.getenv("MONGO_DB", "attendance_db").strip().strip('"').strip("'")
 
 if not MONGO_URI:
     raise RuntimeError("MONGO_URI not set. Set it in .env or environment variables.")
@@ -426,13 +426,20 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# CORS configuration for frontend development origins
+# CORS configuration for frontend development and production origins
+cors_origins_env = os.getenv("ALLOWED_ORIGINS", "")
+allowed_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:3000",
+]
+if cors_origins_env:
+    allowed_origins.extend([origin.strip() for origin in cors_origins_env.split(",") if origin.strip()])
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ],
+    allow_origins=allowed_origins,
+    allow_origin_regex=r"https://.*\.onrender\.com",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

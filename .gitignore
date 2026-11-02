@@ -1,91 +1,62 @@
-<<<<<<< HEAD
 # Root .gitignore for HR Smart Attendance System
 
-# Backend
+# Environment & Secrets
+.env
+*.env
 BACKEND/.env
-BACKEND/.venv/
-BACKEND/__pycache__/
-BACKEND/*.py[cod]
-BACKEND/*.pyc
-BACKEND/*.pyo
-BACKEND/*.pyd
-BACKEND/*.so
-BACKEND/*.dll
-BACKEND/*.class
-BACKEND/*.o
-BACKEND/*.obj
-BACKEND/*.egg-info/
-BACKEND/*.egg
-BACKEND/*.dist-info/
-BACKEND/dist/
-BACKEND/build/
-BACKEND/*.log
-BACKEND/*.pot
-BACKEND/coverage.xml
-BACKEND/.coverage
-BACKEND/.pytest_cache/
-BACKEND/.tox/
-BACKEND/.mypy_cache/
-BACKEND/.ruff_cache/
-
-# Frontend
 FRONTEND/.env
-FRONTEND/node_modules
-FRONTEND/dist
-FRONTEND/dist-ssr
-FRONTEND/*.local
-FRONTEND/.vscode/*
-!FRONTEND/.vscode/extensions.json
-FRONTEND/.idea
-FRONTEND/.DS_Store
-FRONTEND/*.suo
-FRONTEND/*.ntvs*
-FRONTEND/*.njsproj
-FRONTEND/*.sln
-FRONTEND/*.sw?
-FRONTEND/.bolt/
 
-# OS / Editor
+# Dependencies & Build Outputs
+node_modules/
+FRONTEND/node_modules/
+dist/
+FRONTEND/dist/
+dist-ssr/
+FRONTEND/dist-ssr/
+*.local
+
+# Python
+__pycache__/
+BACKEND/__pycache__/
+BACKEND/app/__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+*.egg
+.pytest_cache/
+.tox/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage/
+coverage.xml
+
+# Bolt & Agent metadata
+.bolt/
+FRONTEND/.bolt/
+.agents/
+
+# IDE & OS
 .DS_Store
 Thumbs.db
 *.swp
 *.swo
 *~
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
 
 # Logs
-=======
->>>>>>> origin/main
-logs
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
-lerna-debug.log*
-
-<<<<<<< HEAD
-# Testing
-coverage/
-.nyc_output/
-
-# Misc
-*.pem
-.vercel
-.netlify
-=======
-node_modules
-dist
-dist-ssr
-*.local
-
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-.env
->>>>>>> origin/main
