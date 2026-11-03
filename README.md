@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/Vite-7.3-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite">
   <img src="https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
 </p>
-
+..............................
 <h1 align="center">🏢 Smart HR Attendance System</h1>
 
 <p align="center">
