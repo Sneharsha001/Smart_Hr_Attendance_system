@@ -9,7 +9,7 @@
 </p>
 
 <h1 align="center">🏢 Smart HR Attendance System</h1>
-wefhsdfsdoufgsjfb
+
 <p align="center">
   A full-stack HR attendance management system built with <strong>FastAPI + MongoDB Atlas</strong> (backend) and <strong>React + TypeScript + Tailwind CSS</strong> (frontend).
 </p>
