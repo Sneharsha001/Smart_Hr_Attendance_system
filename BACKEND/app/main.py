@@ -1358,6 +1358,8 @@ def make_serializable(obj: Any) -> Any:
         return to_epoch_ms(obj.as_datetime())
     # Handle ObjectId
     from bson.objectid import ObjectId
+import utils.transport
+import utils.session
     if isinstance(obj, ObjectId):
         return str(obj)
     # Handle other BSON types
